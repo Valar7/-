@@ -1,0 +1,1 @@
+CREATE POLICY "用户可以删除自己的任务记录" ON "public"."task_records" FOR DELETE TO "authenticated" USING ((auth.uid() = user_id));

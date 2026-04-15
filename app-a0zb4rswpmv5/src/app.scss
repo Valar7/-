@@ -1,0 +1,145 @@
+@use 'tailwindcss/base';
+@use 'tailwindcss/components';
+@use 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    /* 暖色系冒险主题配色 */
+    --background: 35 25% 92%;
+    --foreground: 30 15% 15%;
+    --card: 35 20% 96%;
+    --card-foreground: 30 15% 15%;
+    --popover: 35 20% 96%;
+    --popover-foreground: 30 15% 15%;
+    --primary: 38 85% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 38 90% 60%;
+    --secondary: 150 30% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 35 15% 80%;
+    --muted-foreground: 30 10% 40%;
+    --accent: 25 70% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 20% 85%;
+    --input: 35 20% 95%;
+    --ring: 38 85% 50%;
+    --radius: 0.75rem;
+    
+    /* 暖色系渐变 */
+    --gradient-primary: linear-gradient(135deg, hsl(38 85% 50%), hsl(38 90% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(150 30% 45%), hsl(150 35% 55%));
+    --gradient-card: linear-gradient(180deg, hsl(35 20% 96%), hsl(35 18% 94%));
+    --gradient-subtle: linear-gradient(180deg, hsl(35 25% 92%), hsl(35 22% 88%));
+    --gradient-background: linear-gradient(180deg, hsl(35 30% 94%), hsl(35 25% 90%));
+    
+    /* 任务难度颜色 */
+    --difficulty-c: 150 50% 50%;
+    --difficulty-b: 200 70% 55%;
+    --difficulty-a: 280 65% 60%;
+    --difficulty-s: 0 75% 60%;
+    
+    /* 倒计时颜色 */
+    --countdown-safe: 150 60% 50%;
+    --countdown-warning: 38 90% 55%;
+    --countdown-danger: 0 70% 55%;
+    
+    /* 状态颜色 */
+    --status-completed: 150 60% 50%;
+    --status-abandoned: 0 70% 55%;
+    
+    /* 阴影效果 */
+    --shadow-elegant: 0 10px 30px -10px hsl(38 85% 50% / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.15);
+  }
+
+  page {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* 暗色主题变量，移出 base 增强在小程序端的作用域稳定性 */
+.dark-theme {
+  --background: 220 15% 12%;
+  --foreground: 35 10% 90%;
+  --card: 220 15% 16%;
+  --card-foreground: 35 10% 90%;
+  --popover: 220 15% 16%;
+  --popover-foreground: 35 10% 90%;
+  --primary: 38 85% 55%;
+  --primary-foreground: 0 0% 100%;
+  --primary-glow: 38 90% 65%;
+  --secondary: 150 30% 50%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 220 10% 25%;
+  --muted-foreground: 35 5% 60%;
+  --accent: 25 70% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 10% 22%;
+  --input: 220 15% 18%;
+  --ring: 38 85% 55%;
+  
+  /* 暗色渐变 */
+  --gradient-primary: linear-gradient(135deg, hsl(38 85% 55%), hsl(38 90% 65%));
+  --gradient-secondary: linear-gradient(135deg, hsl(150 30% 50%), hsl(150 35% 60%));
+  --gradient-card: linear-gradient(180deg, hsl(220 15% 16%), hsl(220 15% 14%));
+  --gradient-subtle: linear-gradient(180deg, hsl(220 15% 12%), hsl(220 15% 10%));
+  --gradient-background: linear-gradient(180deg, hsl(220 15% 14%), hsl(220 15% 12%));
+  
+  /* 阴影效果 */
+  --shadow-elegant: 0 10px 30px -10px hsl(38 85% 55% / 0.4);
+  --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.5);
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .bg-gradient-background {
+    background: var(--gradient-background);
+  }
+  
+  /* 自定义滚动条样式 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
